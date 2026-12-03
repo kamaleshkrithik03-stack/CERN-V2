@@ -36,17 +36,17 @@ roughness = 0.25
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_jpyye"]
 material = SubResource("StandardMaterial3D_h2yge")
-top_radius = 0.3
-bottom_radius = 0.3
-height = 7.0
+top_radius = 0.05
+bottom_radius = 0.05
+height = 8.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_272bh"]
 albedo_color = Color(0.65843374, 0.9446611, 0.890165, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_orua6"]
 material = SubResource("StandardMaterial3D_272bh")
-top_radius = 0.42
-bottom_radius = 0.42
+top_radius = 0.15
+bottom_radius = 0.15
 height = 3.1
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_o88mx"]
@@ -70,7 +70,7 @@ albedo_color = Color(0.2, 0.23921569, 0.25490198, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_jpyye"]
 material = SubResource("StandardMaterial3D_lquwl")
-size = Vector3(0.14, 0.72, 5.2)
+size = Vector3(0.25, 0.35, 4.6)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7mycd"]
 albedo_color = Color(0.2484819, 0.2123917, 0.20235944, 1)
@@ -93,6 +93,28 @@ environment = SubResource("Environment_jpyye")
 camera_attributes = SubResource("CameraAttributesPhysical_orua6")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1980249772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -340.09015, 0, 122.91745)
+
+[node name="DirectionalLight3D8" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=217447665]
+transform = Transform3D(-0.89458716, 0, 0.44689357, 0, 1, 0, -0.44689357, 0, -0.89458716, 452.55096, -393.4536, 260.27817)
+
+[node name="DirectionalLight3D7" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1472619613]
+transform = Transform3D(-0.73958844, 0, -0.6730594, 0, 1, 0, 0.6730594, 0, -0.73958844, 97.1315, 68.32236, 365.65775)
+
+[node name="DirectionalLight3D6" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=500446263]
+transform = Transform3D(0.36084038, 0, -0.93262756, 0, 1, 0, 0.93262756, 0, 0.36084038, -245.89746, 34.16118, 285.97406)
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1383593817]
+transform = Transform3D(0.36084038, 0, -0.93262756, 0, 1, 0, 0.93262756, 0, 0.36084038, -240.7417, 34.16118, -231.7958)
+
+[node name="DirectionalLight3D5" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1355636216]
+transform = Transform3D(-0.73958844, 0, -0.6730594, 0, 1, 0, 0.6730594, 0, -0.73958844, -111.4319, 68.32236, -312.2072)
+
+[node name="DirectionalLight3D4" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=576980901]
+transform = Transform3D(-0.89458716, 0, 0.44689357, 0, 1, 0, -0.44689357, 0, -0.89458716, 123.054794, 102.483536, -294.95566)
+
+[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1653335023]
+transform = Transform3D(0.36084038, 0, -0.93262756, 0, 1, 0, 0.93262756, 0, 0.36084038, -378.75427, -49.38276, -91.874214)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=268059085]
 transform = Transform3D(1, 0, 0, 0, -0.8564981, 0.5161504, 0, -0.5161504, -0.8564981, 0, 180, 160)
@@ -118,7 +140,7 @@ mesh = SubResource("SphereMesh_jpyye")
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 mesh = SubResource("CylinderMesh_jpyye")
 
-[node name="Innertracker" type="MeshInstance3D" parent="Atlasdetector" unique_id=1161541263]
+[node name="Pixeltracker" type="MeshInstance3D" parent="Atlasdetector" unique_id=1161541263]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 mesh = SubResource("CylinderMesh_orua6")
 
@@ -165,7 +187,7 @@ transform = Transform3D(0.7071066, 0.7071068, 0, -0.7071068, 0.7071066, 0, 0, 0,
 mesh = SubResource("BoxMesh_jpyye")
 
 [node name="endcaptoroidfro" type="Node3D" parent="Atlasdetector" unique_id=1291072351]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.85)
+transform = Transform3D(0.9996933, 0.024767218, 0, -0.024767218, 0.9996933, 0, 0, 0, 1, 0, 0, 2.85)
 
 [node name="1" type="MeshInstance3D" parent="Atlasdetector/endcaptoroidfro" unique_id=1380150541]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, 0)
@@ -237,3 +259,12 @@ mesh = SubResource("BoxMesh_orua6")
 [node name="Node3D" type="Node3D" parent="." unique_id=633841368]
 
 [node name="Ringsegment" parent="Node3D" unique_id=678130442 instance=ExtResource("2_h2yge")]
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=418458280]
+transform = Transform3D(0.36084038, 0, -0.93262756, 0, 1, 0, 0.93262756, 0, 0.36084038, 284.53772, 34.16118, -231.7958)
+
+[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="." unique_id=1113427118]
+transform = Transform3D(0.36084038, 0, -0.93262756, 0, 1, 0, 0.93262756, 0, 0.36084038, 369.78113, 34.16118, -82.446045)
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="DirectionalLight3D3" unique_id=510847235]
+transform = Transform3D(0.36084038, 0, -0.93262756, 0, 1, 0, 0.93262756, 0, 0.36084038, 223.87704, -365.0221, -52.031433)
