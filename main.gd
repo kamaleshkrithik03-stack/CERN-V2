@@ -203,7 +203,7 @@ func _place_atlas_at_collision() -> void:
 	_collision_world_pos = ring_path.to_global(xform.origin)
 	
 	if atlas_detector_node:
-		atlas_detector_node.scale = Vector3.ONE * 4
+		atlas_detector_node.scale = Vector3.ONE * 1
 		atlas_detector_node.global_position = _collision_world_pos
 		var tangent := (ring_path.to_global(xform.origin + xform.basis.z) - _collision_world_pos).normalized()
 		if tangent.length() > 0.001:
