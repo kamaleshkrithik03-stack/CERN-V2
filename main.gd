@@ -34,6 +34,7 @@ func _ready() -> void:
 	_populate_segments()
 	_place_atlas_at_collision()
 	_setup_collision_nodes()
+	place_barrel_coils()
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_C and camera:
@@ -112,6 +113,18 @@ func _setup_collision_nodes() -> void:
 	_proton_b.material_override = mat_b
 	_proton_b.visible = false
 	add_child(_proton_b)
+func place_barrel_coils() -> void:
+	var radius := 1.7
+	var coils := $ATLASDETECTOR/Barreltoroids.get_children()
+	for i in range(coils.size()):
+		var angle := deg_to_rad(i * 45) #that is 0 to 315 by diff of 45 evrytime
+		var coil: Node3D = coils[i]
+		coil.position = Vector3(
+			cos(angle) * radius, 
+			0,
+			sin(angle) * radius
+		)
+		coil.rotation_degrees.y = i * 45
 func _update_beams_and_debris(delta: float) -> void:
 	if _beams_fired and not _collided and ring_path and ring_path.curve:
 		_proton_progress = minf(_proton_progress + delta * 100, 1)

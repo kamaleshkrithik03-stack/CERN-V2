@@ -179,6 +179,7 @@ mesh = SubResource("CylinderMesh_ljh7b")
 [node name="Barreltoroids" type="Node3D" parent="ATLASDETECTOR" unique_id=201200485]
 
 [node name="Coil1" type="Node3D" parent="ATLASDETECTOR/Barreltoroids" unique_id=1085650517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 0, 0)
 
 [node name="longarmouter" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil1" unique_id=351599352]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0, 0)
