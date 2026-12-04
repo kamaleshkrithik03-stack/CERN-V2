@@ -1225,6 +1225,26 @@ transform = Transform3D(-0.70710784, -0.0012341372, 0.7071051, -1.6298145e-09, 0
 operation = 2
 size = Vector3(0.3, 0.11, 0.8)
 
+[node name="CSGBox3D5" type="CSGBox3D" parent="ATLASDETECTOR/Muondetector/endcapmuona/Wheel1/CSGbox3D" unique_id=1149749454]
+transform = Transform3D(1.0000002, -4.656613e-10, -1.249964e-08, -3.259629e-09, 0.9999987, 0.0017453288, 3.6106534e-14, -0.0017453282, 0.9999976, 0.013274581, -0.0036661625, 1.0205554)
+operation = 2
+size = Vector3(0.3, 0.11, 0.8)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="ATLASDETECTOR/Muondetector/endcapmuona/Wheel1/CSGbox3D" unique_id=1733455577]
+transform = Transform3D(0.6427876, 0.0013369992, -0.7660428, -4.656613e-10, 0.9999989, 0.0017453262, 0.7660444, -0.0011218752, 0.6427861, 0.79750097, -0.0009288788, -0.6608152)
+operation = 2
+size = Vector3(0.3, 0.11, 0.8)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="ATLASDETECTOR/Muondetector/endcapmuona/Wheel1/CSGbox3D" unique_id=1842765994]
+transform = Transform3D(-4.37114e-08, 0.001745329, -0.9999977, -3.5527137e-15, 0.9999988, 0.0017453262, 1, 7.628742e-11, -4.3711278e-08, 1.0243626, -0.00048732758, 2.993511e-08)
+operation = 2
+size = Vector3(0.3, 0.11, 0.8)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="ATLASDETECTOR/Muondetector/endcapmuona/Wheel1/CSGbox3D" unique_id=1649007146]
+transform = Transform3D(-0.7071075, 0.0012341319, -0.70710564, -6.9849193e-10, 0.9999992, 0.0017453257, 0.7071064, 0.0012341338, -0.70710456, 0.7488271, -0.0010986328, 0.6749193)
+operation = 2
+size = Vector3(0.3, 0.11, 0.8)
+
 [node name="LHCRingPath" type="Path3D" parent="." unique_id=376923610]
 transform = Transform3D(425.03702, 0, 0, 0, 1, 0, 0, 0, 425.03702, 0, 0, 0)
 curve = SubResource("Curve3D_h2yge")
