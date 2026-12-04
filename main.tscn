@@ -111,14 +111,13 @@ radius = 0.11
 height = 0.6
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kek77"]
-albedo_color = Color(0.28235295, 0.28235295, 0.28235295, 1)
-metallic = 0.48
-roughness = 0.65
+albedo_color = Color(0.6255971, 0.6255971, 0.6255971, 1)
+metallic = 0.41
+roughness = 0.25
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_vy5yo"]
+[sub_resource type="BoxMesh" id="BoxMesh_jpyye"]
 material = SubResource("StandardMaterial3D_kek77")
-radius = 0.1
-height = 4.4
+size = Vector3(0.15, 1.5, 0.1)
 
 [sub_resource type="Curve3D" id="Curve3D_h2yge"]
 closed = true
@@ -194,7 +193,7 @@ near = 0.5
 far = 10000.0
 
 [node name="ATLASDETECTOR" type="Node3D" parent="." unique_id=1264529131]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.0517578e-05, 0)
+transform = Transform3D(0.9238795, -0.38268346, 0, 0.38268346, 0.9238795, 0, 0, 0, 1, 0, -3.0517578e-05, 0)
 
 [node name="Beampipe" type="MeshInstance3D" parent="ATLASDETECTOR" unique_id=615683737]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.25)
@@ -271,47 +270,47 @@ mesh = SubResource("CylinderMesh_jpyye")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36919785, 1.6138074e-08)
 mesh = SubResource("CylinderMesh_jpyye")
 
-[node name="longarmouter2" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil1" unique_id=942934372]
+[node name="longarminner" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil1" unique_id=942934372]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.22, 0, 0)
 mesh = SubResource("CapsuleMesh_h2yge")
 
-[node name="Copperring 1" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil1/longarmouter2" unique_id=613552331]
+[node name="Copperring 1" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil1/longarminner" unique_id=613552331]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03612888, 1.5788828e-09)
 mesh = SubResource("CylinderMesh_jpyye")
 
-[node name="Copperring 2" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil1/longarmouter2" unique_id=629365007]
+[node name="Copperring 2" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil1/longarminner" unique_id=629365007]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3214501, -1.4051693e-08)
 mesh = SubResource("CylinderMesh_jpyye")
 
-[node name="Copperring 3" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil1/longarmouter2" unique_id=743651528]
+[node name="Copperring 3" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil1/longarminner" unique_id=743651528]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72839963, -3.183959e-08)
 mesh = SubResource("CylinderMesh_jpyye")
 
-[node name="Copperring 4" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil1/longarmouter2" unique_id=2145213926]
+[node name="Copperring 4" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil1/longarminner" unique_id=2145213926]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0772272, -4.708636e-08)
 mesh = SubResource("CylinderMesh_jpyye")
 
-[node name="Copperring 5" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil1/longarmouter2" unique_id=1247147198]
+[node name="Copperring 5" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil1/longarminner" unique_id=1247147198]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3696698, -5.987022e-08)
 mesh = SubResource("CylinderMesh_jpyye")
 
-[node name="Copperring 6" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil1/longarmouter2" unique_id=1210350942]
+[node name="Copperring 6" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil1/longarminner" unique_id=1210350942]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.700211, -7.431845e-08)
 mesh = SubResource("CylinderMesh_jpyye")
 
-[node name="Copperring 7" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil1/longarmouter2" unique_id=588530795]
+[node name="Copperring 7" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil1/longarminner" unique_id=588530795]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5762343, 6.889968e-08)
 mesh = SubResource("CylinderMesh_jpyye")
 
-[node name="Copperring 8" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil1/longarmouter2" unique_id=1286779443]
+[node name="Copperring 8" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil1/longarminner" unique_id=1286779443]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1266418, 4.924732e-08)
 mesh = SubResource("CylinderMesh_jpyye")
 
-[node name="Copperring 9" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil1/longarmouter2" unique_id=1025480066]
+[node name="Copperring 9" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil1/longarminner" unique_id=1025480066]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.734313, 3.2097887e-08)
 mesh = SubResource("CylinderMesh_jpyye")
 
-[node name="Copperring 10" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil1/longarmouter2" unique_id=16484296]
+[node name="Copperring 10" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil1/longarminner" unique_id=16484296]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36919785, 1.6138074e-08)
 mesh = SubResource("CylinderMesh_jpyye")
 
@@ -323,16 +322,114 @@ mesh = SubResource("CapsuleMesh_4sncu")
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, -2.1017022)
 mesh = SubResource("CapsuleMesh_k6dun")
 
+[node name="frames" type="Node3D" parent="ATLASDETECTOR/Barreltoroids/Coil1" unique_id=1429351835]
+
+[node name="frame support" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil1/frames" unique_id=460955622]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, 2.052)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="frame support2" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil1/frames" unique_id=1067795804]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, 0.8204639)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="frame support4" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil1/frames" unique_id=172209690]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, -0.58735967)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="frame support3" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil1/frames" unique_id=1645209719]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, -2.0441332)
+mesh = SubResource("BoxMesh_jpyye")
+
 [node name="Coil2" type="Node3D" parent="ATLASDETECTOR/Barreltoroids" unique_id=337200600]
 transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, 1.2, 1.2, 0)
 
-[node name="longarmouter" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil2" unique_id=1946133004]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.22, 0, 0)
+[node name="longarmouter" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil2" unique_id=1567734038]
+transform = Transform3D(1, 0, 0, 0, -4.3711392e-08, -1, 0, 1, -4.371139e-08, 0.22000003, 0, 0)
 mesh = SubResource("CapsuleMesh_h2yge")
 
-[node name="longarminner" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil2" unique_id=1681553620]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.22, 0, 0)
-mesh = SubResource("CapsuleMesh_vy5yo")
+[node name="Copperring 1" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil2/longarmouter" unique_id=932354448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03612888, 1.5788828e-09)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 2" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil2/longarmouter" unique_id=1149313926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3214501, -1.4051693e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 3" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil2/longarmouter" unique_id=1598982709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72839963, -3.183959e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 4" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil2/longarmouter" unique_id=1161887163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0772272, -4.708636e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 5" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil2/longarmouter" unique_id=168732979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3696698, -5.987022e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 6" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil2/longarmouter" unique_id=57866212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.700211, -7.431845e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 7" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil2/longarmouter" unique_id=1701419007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5762343, 6.889968e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 8" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil2/longarmouter" unique_id=1937522314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1266418, 4.924732e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 9" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil2/longarmouter" unique_id=1204819577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.734313, 3.2097887e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 10" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil2/longarmouter" unique_id=828513706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36919785, 1.6138074e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="longarminner" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil2" unique_id=1807558196]
+transform = Transform3D(1, 0, 0, 0, -4.3711392e-08, 1, 0, -1, -4.371139e-08, -0.21999991, 0, 0)
+mesh = SubResource("CapsuleMesh_h2yge")
+
+[node name="Copperring 1" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil2/longarminner" unique_id=871012467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03612888, 1.5788828e-09)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 2" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil2/longarminner" unique_id=1872792380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3214501, -1.4051693e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 3" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil2/longarminner" unique_id=569662487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72839963, -3.183959e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 4" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil2/longarminner" unique_id=55940283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0772272, -4.708636e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 5" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil2/longarminner" unique_id=2002064533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3696698, -5.987022e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 6" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil2/longarminner" unique_id=1160023179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.700211, -7.431845e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 7" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil2/longarminner" unique_id=1637222324]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5762343, 6.889968e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 8" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil2/longarminner" unique_id=1950283927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1266418, 4.924732e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 9" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil2/longarminner" unique_id=557571161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.734313, 3.2097887e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 10" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil2/longarminner" unique_id=505962767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36919785, 1.6138074e-08)
+mesh = SubResource("CylinderMesh_jpyye")
 
 [node name="EndA" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil2" unique_id=1143621832]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 2.1)
@@ -342,16 +439,114 @@ mesh = SubResource("CapsuleMesh_4sncu")
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, -2.1017022)
 mesh = SubResource("CapsuleMesh_k6dun")
 
+[node name="frames" type="Node3D" parent="ATLASDETECTOR/Barreltoroids/Coil2" unique_id=775359155]
+
+[node name="frame support" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil2/frames" unique_id=1165641209]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, 2.052)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="frame support2" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil2/frames" unique_id=1174041382]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, 0.8204639)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="frame support4" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil2/frames" unique_id=273137759]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, -0.58735967)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="frame support3" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil2/frames" unique_id=2025817599]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, -2.0441332)
+mesh = SubResource("BoxMesh_jpyye")
+
 [node name="Coil3" type="Node3D" parent="ATLASDETECTOR/Barreltoroids" unique_id=864325485]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 1.7, 0)
 
-[node name="longarmouter" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil3" unique_id=1756960014]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.22, 0, 0)
+[node name="longarmouter" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil3" unique_id=1156078948]
+transform = Transform3D(1, 0, 0, 0, -4.3711392e-08, -1, 0, 1, -4.371139e-08, 0.22000003, 0, 0)
 mesh = SubResource("CapsuleMesh_h2yge")
 
-[node name="longarminner" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil3" unique_id=1158097949]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.22, 0, 0)
-mesh = SubResource("CapsuleMesh_vy5yo")
+[node name="Copperring 1" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil3/longarmouter" unique_id=1845810295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03612888, 1.5788828e-09)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 2" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil3/longarmouter" unique_id=729771758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3214501, -1.4051693e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 3" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil3/longarmouter" unique_id=2127891322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72839963, -3.183959e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 4" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil3/longarmouter" unique_id=1684985197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0772272, -4.708636e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 5" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil3/longarmouter" unique_id=789635082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3696698, -5.987022e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 6" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil3/longarmouter" unique_id=1593105399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.700211, -7.431845e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 7" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil3/longarmouter" unique_id=824316587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5762343, 6.889968e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 8" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil3/longarmouter" unique_id=716885890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1266418, 4.924732e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 9" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil3/longarmouter" unique_id=1190793808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.734313, 3.2097887e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 10" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil3/longarmouter" unique_id=1793140824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36919785, 1.6138074e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="longarminner" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil3" unique_id=1314919664]
+transform = Transform3D(1, 0, 0, 0, -4.3711392e-08, 1, 0, -1, -4.371139e-08, -0.21999991, 0, 0)
+mesh = SubResource("CapsuleMesh_h2yge")
+
+[node name="Copperring 1" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil3/longarminner" unique_id=2052759161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03612888, 1.5788828e-09)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 2" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil3/longarminner" unique_id=2116665651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3214501, -1.4051693e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 3" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil3/longarminner" unique_id=115275530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72839963, -3.183959e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 4" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil3/longarminner" unique_id=1878801259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0772272, -4.708636e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 5" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil3/longarminner" unique_id=1926930757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3696698, -5.987022e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 6" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil3/longarminner" unique_id=1475250798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.700211, -7.431845e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 7" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil3/longarminner" unique_id=1056162112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5762343, 6.889968e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 8" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil3/longarminner" unique_id=631011866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1266418, 4.924732e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 9" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil3/longarminner" unique_id=1805214033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.734313, 3.2097887e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 10" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil3/longarminner" unique_id=714044383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36919785, 1.6138074e-08)
+mesh = SubResource("CylinderMesh_jpyye")
 
 [node name="EndA" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil3" unique_id=1886493448]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 2.1)
@@ -361,16 +556,114 @@ mesh = SubResource("CapsuleMesh_4sncu")
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, -2.1017022)
 mesh = SubResource("CapsuleMesh_k6dun")
 
+[node name="frames" type="Node3D" parent="ATLASDETECTOR/Barreltoroids/Coil3" unique_id=917890748]
+
+[node name="frame support" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil3/frames" unique_id=460067602]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, 2.052)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="frame support2" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil3/frames" unique_id=157278230]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, 0.8204639)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="frame support4" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil3/frames" unique_id=213503182]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, -0.58735967)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="frame support3" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil3/frames" unique_id=130981553]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, -2.0441332)
+mesh = SubResource("BoxMesh_jpyye")
+
 [node name="Coil4" type="Node3D" parent="ATLASDETECTOR/Barreltoroids" unique_id=231225457]
 transform = Transform3D(0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0, 1, -1.2, 1.2, 0)
 
-[node name="longarmouter" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil4" unique_id=1410373001]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.22, 0, 0)
+[node name="longarmouter" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil4" unique_id=794302912]
+transform = Transform3D(1, 0, 0, 0, -4.3711392e-08, -1, 0, 1, -4.371139e-08, 0.21999991, 0, 0)
 mesh = SubResource("CapsuleMesh_h2yge")
 
-[node name="longarminner" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil4" unique_id=939708815]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.22, 0, 0)
-mesh = SubResource("CapsuleMesh_vy5yo")
+[node name="Copperring 1" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil4/longarmouter" unique_id=961729482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03612888, 1.5788828e-09)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 2" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil4/longarmouter" unique_id=1548045367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3214501, -1.4051693e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 3" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil4/longarmouter" unique_id=300449845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72839963, -3.183959e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 4" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil4/longarmouter" unique_id=1608936959]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0772272, -4.708636e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 5" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil4/longarmouter" unique_id=2030746118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3696698, -5.987022e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 6" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil4/longarmouter" unique_id=1375003040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.700211, -7.431845e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 7" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil4/longarmouter" unique_id=514303573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5762343, 6.889968e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 8" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil4/longarmouter" unique_id=192175913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1266418, 4.924732e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 9" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil4/longarmouter" unique_id=1794789584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.734313, 3.2097887e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 10" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil4/longarmouter" unique_id=1546935662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36919785, 1.6138074e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="longarminner" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil4" unique_id=1772661598]
+transform = Transform3D(1, 0, 0, 0, -4.3711392e-08, 1, 0, -1, -4.371139e-08, -0.22000003, 0, 0)
+mesh = SubResource("CapsuleMesh_h2yge")
+
+[node name="Copperring 1" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil4/longarminner" unique_id=1197863528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03612888, 1.5788828e-09)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 2" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil4/longarminner" unique_id=1146618747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3214501, -1.4051693e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 3" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil4/longarminner" unique_id=775830850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72839963, -3.183959e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 4" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil4/longarminner" unique_id=315666083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0772272, -4.708636e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 5" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil4/longarminner" unique_id=735592644]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3696698, -5.987022e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 6" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil4/longarminner" unique_id=612884711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.700211, -7.431845e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 7" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil4/longarminner" unique_id=1280871802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5762343, 6.889968e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 8" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil4/longarminner" unique_id=16227730]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1266418, 4.924732e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 9" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil4/longarminner" unique_id=1751926300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.734313, 3.2097887e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 10" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil4/longarminner" unique_id=799064204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36919785, 1.6138074e-08)
+mesh = SubResource("CylinderMesh_jpyye")
 
 [node name="EndA" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil4" unique_id=951055157]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 2.1)
@@ -380,16 +673,115 @@ mesh = SubResource("CapsuleMesh_4sncu")
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, -2.1017022)
 mesh = SubResource("CapsuleMesh_k6dun")
 
+[node name="frames" type="Node3D" parent="ATLASDETECTOR/Barreltoroids/Coil4" unique_id=230098650]
+transform = Transform3D(1.0000001, -2.9802322e-08, 0, 2.9802322e-08, 1.0000001, 0, 0, 0, 1, 3.3733332, -0.00041675568, 0)
+
+[node name="frame support" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil4/frames" unique_id=137898543]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, 2.052)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="frame support2" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil4/frames" unique_id=1082225496]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, 0.8204639)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="frame support4" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil4/frames" unique_id=1093749387]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, -0.58735967)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="frame support3" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil4/frames" unique_id=362890604]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, -2.0441332)
+mesh = SubResource("BoxMesh_jpyye")
+
 [node name="Coil5" type="Node3D" parent="ATLASDETECTOR/Barreltoroids" unique_id=106997632]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0, 0)
 
-[node name="longarmouter" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil5" unique_id=712872098]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.22, 0, 0)
+[node name="longarmouter" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil5" unique_id=1909333740]
+transform = Transform3D(1, 0, 0, 0, -4.3711392e-08, -1, 0, 1, -4.371139e-08, 0.21999991, 0, 0)
 mesh = SubResource("CapsuleMesh_h2yge")
 
-[node name="longarminner" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil5" unique_id=1783003246]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.22, 0, 0)
-mesh = SubResource("CapsuleMesh_vy5yo")
+[node name="Copperring 1" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil5/longarmouter" unique_id=1685886931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03612888, 1.5788828e-09)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 2" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil5/longarmouter" unique_id=1827671172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3214501, -1.4051693e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 3" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil5/longarmouter" unique_id=841582665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72839963, -3.183959e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 4" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil5/longarmouter" unique_id=1990906809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0772272, -4.708636e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 5" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil5/longarmouter" unique_id=924073421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3696698, -5.987022e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 6" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil5/longarmouter" unique_id=893286710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.700211, -7.431845e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 7" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil5/longarmouter" unique_id=492134152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5762343, 6.889968e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 8" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil5/longarmouter" unique_id=73373712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1266418, 4.924732e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 9" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil5/longarmouter" unique_id=1250292706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.734313, 3.2097887e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 10" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil5/longarmouter" unique_id=1777670253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36919785, 1.6138074e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="longarminner" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil5" unique_id=763117680]
+transform = Transform3D(1, 0, 0, 0, -4.3711392e-08, 1, 0, -1, -4.371139e-08, -0.22000003, 0, 0)
+mesh = SubResource("CapsuleMesh_h2yge")
+
+[node name="Copperring 1" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil5/longarminner" unique_id=1938872135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03612888, 1.5788828e-09)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 2" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil5/longarminner" unique_id=1776367297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3214501, -1.4051693e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 3" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil5/longarminner" unique_id=565623402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72839963, -3.183959e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 4" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil5/longarminner" unique_id=23948349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0772272, -4.708636e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 5" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil5/longarminner" unique_id=515382781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3696698, -5.987022e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 6" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil5/longarminner" unique_id=414238581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.700211, -7.431845e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 7" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil5/longarminner" unique_id=1279156843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5762343, 6.889968e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 8" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil5/longarminner" unique_id=240643600]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1266418, 4.924732e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 9" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil5/longarminner" unique_id=872357853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.734313, 3.2097887e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 10" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil5/longarminner" unique_id=1839249542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36919785, 1.6138074e-08)
+mesh = SubResource("CylinderMesh_jpyye")
 
 [node name="EndA" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil5" unique_id=328261523]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 2.1)
@@ -399,16 +791,115 @@ mesh = SubResource("CapsuleMesh_4sncu")
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, -2.1017022)
 mesh = SubResource("CapsuleMesh_k6dun")
 
+[node name="frames" type="Node3D" parent="ATLASDETECTOR/Barreltoroids/Coil5" unique_id=1212485713]
+transform = Transform3D(-0.70710677, -0.70710677, 0, 0.70710677, -0.70710677, 0, 0, 0, 1, 0.50390923, 1.2165442, 0)
+
+[node name="frame support" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil5/frames" unique_id=304556874]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, 2.052)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="frame support2" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil5/frames" unique_id=1652033294]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, 0.8204639)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="frame support4" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil5/frames" unique_id=1714492203]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, -0.58735967)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="frame support3" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil5/frames" unique_id=950315419]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, -2.0441332)
+mesh = SubResource("BoxMesh_jpyye")
+
 [node name="Coil6" type="Node3D" parent="ATLASDETECTOR/Barreltoroids" unique_id=1524970993]
 transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, -1.2, -1.2, 0)
 
-[node name="longarmouter" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil6" unique_id=1627112994]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.22, 0, 0)
+[node name="longarmouter" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil6" unique_id=276635320]
+transform = Transform3D(1, 0, 0, 0, -4.3711392e-08, -1, 0, 1, -4.371139e-08, 0.21999991, 0, 0)
 mesh = SubResource("CapsuleMesh_h2yge")
 
-[node name="longarminner" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil6" unique_id=456023104]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.22, 0, 0)
-mesh = SubResource("CapsuleMesh_vy5yo")
+[node name="Copperring 1" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil6/longarmouter" unique_id=1983843702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03612888, 1.5788828e-09)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 2" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil6/longarmouter" unique_id=1458864835]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3214501, -1.4051693e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 3" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil6/longarmouter" unique_id=317970995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72839963, -3.183959e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 4" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil6/longarmouter" unique_id=264401932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0772272, -4.708636e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 5" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil6/longarmouter" unique_id=850698890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3696698, -5.987022e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 6" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil6/longarmouter" unique_id=1843734886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.700211, -7.431845e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 7" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil6/longarmouter" unique_id=357401310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5762343, 6.889968e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 8" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil6/longarmouter" unique_id=1851865380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1266418, 4.924732e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 9" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil6/longarmouter" unique_id=823113766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.734313, 3.2097887e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 10" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil6/longarmouter" unique_id=1459904122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36919785, 1.6138074e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="longarminner" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil6" unique_id=1268621528]
+transform = Transform3D(1, 0, 0, 0, -4.3711392e-08, 1, 0, -1, -4.371139e-08, -0.22000003, 0, 0)
+mesh = SubResource("CapsuleMesh_h2yge")
+
+[node name="Copperring 1" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil6/longarminner" unique_id=1708111574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03612888, 1.5788828e-09)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 2" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil6/longarminner" unique_id=516171850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3214501, -1.4051693e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 3" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil6/longarminner" unique_id=920820441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72839963, -3.183959e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 4" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil6/longarminner" unique_id=1220988331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0772272, -4.708636e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 5" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil6/longarminner" unique_id=2011674488]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3696698, -5.987022e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 6" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil6/longarminner" unique_id=284806680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.700211, -7.431845e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 7" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil6/longarminner" unique_id=957636178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5762343, 6.889968e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 8" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil6/longarminner" unique_id=1180256301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1266418, 4.924732e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 9" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil6/longarminner" unique_id=440677427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.734313, 3.2097887e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 10" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil6/longarminner" unique_id=1844938033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36919785, 1.6138074e-08)
+mesh = SubResource("CylinderMesh_jpyye")
 
 [node name="EndA" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil6" unique_id=131332751]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 2.1)
@@ -418,16 +909,115 @@ mesh = SubResource("CapsuleMesh_4sncu")
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, -2.1017022)
 mesh = SubResource("CapsuleMesh_k6dun")
 
+[node name="frames" type="Node3D" parent="ATLASDETECTOR/Barreltoroids/Coil6" unique_id=1320271753]
+transform = Transform3D(-0.7071068, -0.7071068, 0, 0.7071068, -0.7071068, 0, 0, 0, 1, 0.51159334, 1.216512, 0)
+
+[node name="frame support" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil6/frames" unique_id=587696418]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, 2.052)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="frame support2" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil6/frames" unique_id=869245163]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, 0.8204639)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="frame support4" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil6/frames" unique_id=396999296]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, -0.58735967)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="frame support3" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil6/frames" unique_id=850639562]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, -2.0441332)
+mesh = SubResource("BoxMesh_jpyye")
+
 [node name="Coil7" type="Node3D" parent="ATLASDETECTOR/Barreltoroids" unique_id=1694887790]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, -1.7, 0)
 
-[node name="longarmouter" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil7" unique_id=2089312332]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.22, 0, 0)
+[node name="longarmouter" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil7" unique_id=1876546161]
+transform = Transform3D(1, 0, 0, 0, -4.3711392e-08, -1, 0, 1, -4.371139e-08, 0.21999991, -7.1054274e-15, 0)
 mesh = SubResource("CapsuleMesh_h2yge")
 
-[node name="longarminner" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil7" unique_id=1688676924]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.22, 0, 0)
-mesh = SubResource("CapsuleMesh_vy5yo")
+[node name="Copperring 1" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil7/longarmouter" unique_id=2041329098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03612888, 1.5788828e-09)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 2" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil7/longarmouter" unique_id=845502755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3214501, -1.4051693e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 3" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil7/longarmouter" unique_id=1588932220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72839963, -3.183959e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 4" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil7/longarmouter" unique_id=532388703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0772272, -4.708636e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 5" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil7/longarmouter" unique_id=1842774577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3696698, -5.987022e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 6" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil7/longarmouter" unique_id=1226014784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.700211, -7.431845e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 7" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil7/longarmouter" unique_id=1384641842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5762343, 6.889968e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 8" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil7/longarmouter" unique_id=1200148846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1266418, 4.924732e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 9" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil7/longarmouter" unique_id=1878838150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.734313, 3.2097887e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 10" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil7/longarmouter" unique_id=2030747118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36919785, 1.6138074e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="longarminner" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil7" unique_id=1915414565]
+transform = Transform3D(1, 0, 0, 0, -4.3711392e-08, 1, 0, -1, -4.371139e-08, -0.22000003, 0, 0)
+mesh = SubResource("CapsuleMesh_h2yge")
+
+[node name="Copperring 1" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil7/longarminner" unique_id=1332204448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03612888, 1.5788828e-09)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 2" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil7/longarminner" unique_id=1457851399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3214501, -1.4051693e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 3" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil7/longarminner" unique_id=2084210123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72839963, -3.183959e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 4" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil7/longarminner" unique_id=1317839011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0772272, -4.708636e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 5" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil7/longarminner" unique_id=1277847968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3696698, -5.987022e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 6" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil7/longarminner" unique_id=6392570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.700211, -7.431845e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 7" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil7/longarminner" unique_id=973734042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5762343, 6.889968e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 8" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil7/longarminner" unique_id=339693255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1266418, 4.924732e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 9" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil7/longarminner" unique_id=1050130539]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.734313, 3.2097887e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 10" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil7/longarminner" unique_id=1289497979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36919785, 1.6138074e-08)
+mesh = SubResource("CylinderMesh_jpyye")
 
 [node name="EndA" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil7" unique_id=236230851]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 2.1)
@@ -437,16 +1027,115 @@ mesh = SubResource("CapsuleMesh_4sncu")
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, -2.1017022)
 mesh = SubResource("CapsuleMesh_k6dun")
 
+[node name="frames" type="Node3D" parent="ATLASDETECTOR/Barreltoroids/Coil7" unique_id=1312883309]
+transform = Transform3D(-0.70710677, -0.7071067, 0, 0.7071067, -0.70710677, 0, 0, 0, 1, 0.5143285, 1.1878028, 0)
+
+[node name="frame support" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil7/frames" unique_id=1212228107]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, 2.052)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="frame support2" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil7/frames" unique_id=1148637906]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, 0.8204639)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="frame support4" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil7/frames" unique_id=232061921]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, -0.58735967)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="frame support3" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil7/frames" unique_id=795831107]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, -2.0441332)
+mesh = SubResource("BoxMesh_jpyye")
+
 [node name="Coil8" type="Node3D" parent="ATLASDETECTOR/Barreltoroids" unique_id=775354882]
 transform = Transform3D(0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0, 1, 1.2, -1.2, 0)
 
-[node name="longarmouter" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil8" unique_id=1634129785]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.22, 0, 0)
+[node name="longarmouter" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil8" unique_id=511500757]
+transform = Transform3D(1, 0, 0, 0, -4.3711392e-08, -1, 0, 1, -4.371139e-08, 0.22000003, 0, 0)
 mesh = SubResource("CapsuleMesh_h2yge")
 
-[node name="longarminner" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil8" unique_id=899512387]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.22, 0, 0)
-mesh = SubResource("CapsuleMesh_vy5yo")
+[node name="Copperring 1" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil8/longarmouter" unique_id=1020477883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03612888, 1.5788828e-09)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 2" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil8/longarmouter" unique_id=1117254886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3214501, -1.4051693e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 3" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil8/longarmouter" unique_id=1297447322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72839963, -3.183959e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 4" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil8/longarmouter" unique_id=600587273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0772272, -4.708636e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 5" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil8/longarmouter" unique_id=298600034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3696698, -5.987022e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 6" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil8/longarmouter" unique_id=503114970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.700211, -7.431845e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 7" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil8/longarmouter" unique_id=631351731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5762343, 6.889968e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 8" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil8/longarmouter" unique_id=1959040980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1266418, 4.924732e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 9" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil8/longarmouter" unique_id=569595107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.734313, 3.2097887e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 10" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil8/longarmouter" unique_id=352870231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36919785, 1.6138074e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="longarminner" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil8" unique_id=943104730]
+transform = Transform3D(1, 0, 0, 0, -4.3711392e-08, 1, 0, -1, -4.371139e-08, -0.21999991, 0, 0)
+mesh = SubResource("CapsuleMesh_h2yge")
+
+[node name="Copperring 1" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil8/longarminner" unique_id=1915131703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03612888, 1.5788828e-09)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 2" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil8/longarminner" unique_id=1519703801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3214501, -1.4051693e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 3" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil8/longarminner" unique_id=1184749044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72839963, -3.183959e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 4" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil8/longarminner" unique_id=158187697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0772272, -4.708636e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 5" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil8/longarminner" unique_id=938022717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3696698, -5.987022e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 6" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil8/longarminner" unique_id=1034953088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.700211, -7.431845e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 7" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil8/longarminner" unique_id=633252006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5762343, 6.889968e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 8" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil8/longarminner" unique_id=532901282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1266418, 4.924732e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 9" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil8/longarminner" unique_id=402037151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.734313, 3.2097887e-08)
+mesh = SubResource("CylinderMesh_jpyye")
+
+[node name="Copperring 10" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil8/longarminner" unique_id=734000024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36919785, 1.6138074e-08)
+mesh = SubResource("CylinderMesh_jpyye")
 
 [node name="EndA" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil8" unique_id=1548751660]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 2.1)
@@ -455,6 +1144,25 @@ mesh = SubResource("CapsuleMesh_4sncu")
 [node name="EndB" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil8" unique_id=1600008424]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, -2.1017022)
 mesh = SubResource("CapsuleMesh_k6dun")
+
+[node name="frames" type="Node3D" parent="ATLASDETECTOR/Barreltoroids/Coil8" unique_id=1389655354]
+transform = Transform3D(-0.7071068, -0.7071068, 0, 0.7071068, -0.7071068, 0, 0, 0, 1, 0.3935901, 2.5674791, 0)
+
+[node name="frame support" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil8/frames" unique_id=590200753]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, 2.052)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="frame support2" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil8/frames" unique_id=1615659858]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, 0.8204639)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="frame support4" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil8/frames" unique_id=1348525706]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, -0.58735967)
+mesh = SubResource("BoxMesh_jpyye")
+
+[node name="frame support3" type="MeshInstance3D" parent="ATLASDETECTOR/Barreltoroids/Coil8/frames" unique_id=1730284342]
+transform = Transform3D(0.390731, -0.92050475, 0, 0.92050475, 0.390731, 0, 0, 0, 1, -1.022, 1.6500001, -2.0441332)
+mesh = SubResource("BoxMesh_jpyye")
 
 [node name="LHCRingPath" type="Path3D" parent="." unique_id=376923610]
 transform = Transform3D(425.03702, 0, 0, 0, 1, 0, 0, 0, 425.03702, 0, 0, 0)
@@ -470,3 +1178,4 @@ mesh = SubResource("SphereMesh_jpyye")
 [node name="Node3D" type="Node3D" parent="." unique_id=633841368]
 
 [node name="Ringsegment" parent="Node3D" unique_id=678130442 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.2399006)
