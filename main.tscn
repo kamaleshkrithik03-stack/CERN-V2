@@ -119,10 +119,15 @@ roughness = 0.25
 material = SubResource("StandardMaterial3D_kek77")
 size = Vector3(0.15, 1.5, 0.1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dg77c"]
+transparency = 1
+albedo_color = Color(0.34901962, 0.34901962, 0.34901962, 0.78431374)
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_j6mgk"]
-top_radius = 1.95
-bottom_radius = 1.95
-height = 5.0
+material = SubResource("StandardMaterial3D_dg77c")
+top_radius = 1.4
+bottom_radius = 1.75
+height = 4.41
 
 [sub_resource type="Curve3D" id="Curve3D_h2yge"]
 closed = true
@@ -1176,6 +1181,7 @@ mesh = SubResource("BoxMesh_jpyye")
 [node name="Layer1" type="Node3D" parent="ATLASDETECTOR/Muondetector/barrelmuon" unique_id=841572468]
 
 [node name="chambering" type="MeshInstance3D" parent="ATLASDETECTOR/Muondetector/barrelmuon/Layer1" unique_id=447714326]
+transform = Transform3D(0.9238795, -0.00056761387, 0.382683, -0.38268346, -0.001370341, 0.92387843, 0, -0.99999887, -0.0014832452, 0, 0, 0)
 mesh = SubResource("CylinderMesh_j6mgk")
 
 [node name="LHCRingPath" type="Path3D" parent="." unique_id=376923610]
