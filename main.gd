@@ -34,7 +34,6 @@ func _ready() -> void:
 	_populate_segments()
 	_place_atlas_at_collision()
 	_setup_collision_nodes()
-	place_barrel_coils()
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_C and camera:
@@ -203,11 +202,11 @@ func _place_atlas_at_collision() -> void:
 	_collision_world_pos = ring_path.to_global(xform.origin)
 	
 	if atlas_detector_node:
-		atlas_detector_node.scale = Vector3.ONE * 1
+		atlas_detector_node.scale = Vector3.ONE * 8
 		atlas_detector_node.global_position = _collision_world_pos
-		var tangent := (ring_path.to_global(xform.origin + xform.basis.z) - _collision_world_pos).normalized()
-		if tangent.length() > 0.001:
-			atlas_detector_node.look_at(_collision_world_pos + tangent, Vector3.UP)
+		#var tangent := (ring_path.to_global(xform.origin + xform.basis.z) - _collision_world_pos).normalized()
+		#if tangent.length() > 0.001:
+			# atlas_detector_node.look_at(_collision_world_pos + tangent, Vector3.UP)
 func focus_atlas() -> void:
 	if camera:
 		camera.global_position = _collision_world_pos + Vector3(12, 8, 14)

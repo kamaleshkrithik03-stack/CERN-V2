@@ -126,8 +126,10 @@ albedo_color = Color(0.34901962, 0.34901962, 0.34901962, 0.78431374)
 [sub_resource type="CylinderMesh" id="CylinderMesh_j6mgk"]
 material = SubResource("StandardMaterial3D_dg77c")
 top_radius = 1.4
-bottom_radius = 1.75
+bottom_radius = 1.4
 height = 4.41
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_78o6w"]
 
 [sub_resource type="Curve3D" id="Curve3D_h2yge"]
 closed = true
@@ -1183,6 +1185,14 @@ mesh = SubResource("BoxMesh_jpyye")
 [node name="chambering" type="MeshInstance3D" parent="ATLASDETECTOR/Muondetector/barrelmuon/Layer1" unique_id=447714326]
 transform = Transform3D(0.9238795, -0.00056761387, 0.382683, -0.38268346, -0.001370341, 0.92387843, 0, -0.99999887, -0.0014832452, 0, 0, 0)
 mesh = SubResource("CylinderMesh_j6mgk")
+
+[node name="Layer2" type="Node3D" parent="ATLASDETECTOR/Muondetector/barrelmuon" unique_id=819383107]
+
+[node name="Layer2" type="MeshInstance3D" parent="ATLASDETECTOR/Muondetector/barrelmuon/Layer2" unique_id=1448921241]
+transform = Transform3D(0.9238795, 0.38268346, 0, -0.38268346, 0.9238795, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_78o6w")
+
+[node name="Layer3" type="Node3D" parent="ATLASDETECTOR/Muondetector/barrelmuon" unique_id=2130077824]
 
 [node name="LHCRingPath" type="Path3D" parent="." unique_id=376923610]
 transform = Transform3D(425.03702, 0, 0, 0, 1, 0, 0, 0, 425.03702, 0, 0, 0)
