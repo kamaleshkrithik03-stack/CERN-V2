@@ -129,7 +129,10 @@ top_radius = 1.4
 bottom_radius = 1.4
 height = 4.41
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_78o6w"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ycdy4"]
+albedo_color = Color(0.45993167, 0.16184369, 0, 1)
+metallic = 0.95
+roughness = 0.47
 
 [sub_resource type="Curve3D" id="Curve3D_h2yge"]
 closed = true
@@ -1178,21 +1181,49 @@ mesh = SubResource("BoxMesh_jpyye")
 
 [node name="Muondetector" type="Node3D" parent="ATLASDETECTOR" unique_id=409156549]
 
-[node name="barrelmuon" type="Node3D" parent="ATLASDETECTOR/Muondetector" unique_id=1163282756]
+[node name="Barrelmuon(only one)" type="Node3D" parent="ATLASDETECTOR/Muondetector" unique_id=1163282756]
 
-[node name="Layer1" type="Node3D" parent="ATLASDETECTOR/Muondetector/barrelmuon" unique_id=841572468]
+[node name="Layer1" type="Node3D" parent="ATLASDETECTOR/Muondetector/Barrelmuon(only one)" unique_id=841572468]
 
-[node name="chambering" type="MeshInstance3D" parent="ATLASDETECTOR/Muondetector/barrelmuon/Layer1" unique_id=447714326]
+[node name="chambering" type="MeshInstance3D" parent="ATLASDETECTOR/Muondetector/Barrelmuon(only one)/Layer1" unique_id=447714326]
 transform = Transform3D(0.9238795, -0.00056761387, 0.382683, -0.38268346, -0.001370341, 0.92387843, 0, -0.99999887, -0.0014832452, 0, 0, 0)
 mesh = SubResource("CylinderMesh_j6mgk")
 
-[node name="Layer2" type="Node3D" parent="ATLASDETECTOR/Muondetector/barrelmuon" unique_id=819383107]
+[node name="endcapmuona" type="Node3D" parent="ATLASDETECTOR/Muondetector" unique_id=1713017946]
 
-[node name="Layer2" type="MeshInstance3D" parent="ATLASDETECTOR/Muondetector/barrelmuon/Layer2" unique_id=1448921241]
-transform = Transform3D(0.9238795, 0.38268346, 0, -0.38268346, 0.9238795, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("CylinderMesh_78o6w")
+[node name="Wheel1" type="Node3D" parent="ATLASDETECTOR/Muondetector/endcapmuona" unique_id=1714353715]
 
-[node name="Layer3" type="Node3D" parent="ATLASDETECTOR/Muondetector/barrelmuon" unique_id=2130077824]
+[node name="CSGbox3D" type="CSGCylinder3D" parent="ATLASDETECTOR/Muondetector/endcapmuona/Wheel1" unique_id=1423979647]
+transform = Transform3D(0.9238739, 0.003224853, -0.38268337, -0.3826811, -0.0013357956, -0.92387927, -0.0034905635, 0.99999386, -1.6727622e-08, 0, 0, 3.1934838)
+radius = 1.4
+height = 0.1
+material = SubResource("StandardMaterial3D_ycdy4")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="ATLASDETECTOR/Muondetector/endcapmuona/Wheel1/CSGbox3D" unique_id=411443355]
+transform = Transform3D(1, 0, 3.5180192e-15, 0, 1, 1.7763568e-15, 5.8425487e-15, -1.7763568e-15, 0.9999999, -0.0009299293, 0.26641107, -4.432877e-09)
+operation = 2
+radius = 0.141
+height = 0.5
+
+[node name="CSGBox3D" type="CSGBox3D" parent="ATLASDETECTOR/Muondetector/endcapmuona/Wheel1/CSGbox3D" unique_id=145331137]
+transform = Transform3D(1.0000002, -4.656613e-10, -1.2500095e-08, -3.0267984e-09, 0.9999987, 0.0017453288, 3.4326708e-14, -0.0017453282, 0.9999977, 0.013274582, -0.0036661625, -1.0153911)
+operation = 2
+size = Vector3(0.3, 0.11, 0.8)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="ATLASDETECTOR/Muondetector/endcapmuona/Wheel1/CSGbox3D" unique_id=1515354949]
+transform = Transform3D(0.6427878, -0.0013369994, 0.7660423, 0, 0.9999987, 0.0017453261, -0.7660446, -0.0011218757, 0.64278585, -0.7670766, 0.0032784939, -0.67625624)
+operation = 2
+size = Vector3(0.3, 0.11, 0.8)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="ATLASDETECTOR/Muondetector/endcapmuona/Wheel1/CSGbox3D" unique_id=143260405]
+transform = Transform3D(-4.37114e-08, -0.0017453288, 0.9999976, -3.5527137e-15, 0.9999987, 0.0017453268, -0.99999964, 7.6290974e-11, -4.371123e-08, -1.0154871, -0.0007851124, 0.0100620715)
+operation = 2
+size = Vector3(0.3, 0.11, 0.8)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="ATLASDETECTOR/Muondetector/endcapmuona/Wheel1/CSGbox3D" unique_id=1060873952]
+transform = Transform3D(-0.70710784, -0.0012341372, 0.7071051, -1.6298145e-09, 0.9999987, 0.001745325, -0.70710605, 0.0012341338, -0.7071042, -0.69175655, 0.0044059753, 0.7313357)
+operation = 2
+size = Vector3(0.3, 0.11, 0.8)
 
 [node name="LHCRingPath" type="Path3D" parent="." unique_id=376923610]
 transform = Transform3D(425.03702, 0, 0, 0, 1, 0, 0, 0, 425.03702, 0, 0, 0)
@@ -1208,4 +1239,4 @@ mesh = SubResource("SphereMesh_jpyye")
 [node name="Node3D" type="Node3D" parent="." unique_id=633841368]
 
 [node name="Ringsegment" parent="Node3D" unique_id=678130442 instance=ExtResource("2_h2yge")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.2399006)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.5595336)
