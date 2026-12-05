@@ -2,7 +2,7 @@ extends Node3D
 
 const RING_LENGTH := 2665.9 # im so used to python GDscripts is def different
 const VISUAL_SCALE := 0.01
-const SEGMENT_SPACING := 30 #idk corrding to scaling 60 seems ok
+const SEGMENT_SPACING := 23 #idk corrding to scaling 60 seems ok
 const COLLISION_FRAC := 0.5
 @export var ring_path: Path3D
 @export var visuals_parent: Node3D
