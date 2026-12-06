@@ -188,6 +188,9 @@ roughness = 0.45
 material = SubResource("StandardMaterial3D_yaehf")
 size = Vector3(0.06, 0.22, 0.25)
 
+[sub_resource type="BoxMesh" id="BoxMesh_o88mx"]
+size = Vector3(1, 0.01, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ig7tw"]
 albedo_color = Color(0, 0.9411765, 0.05882353, 1)
 emission_enabled = true
@@ -199,7 +202,7 @@ material = SubResource("StandardMaterial3D_ig7tw")
 radius = 0.25
 height = 0.5
 
-[node name="Main" type="Node3D" unique_id=1214881300 node_paths=PackedStringArray("ring_path", "visuals_parent", "atlas_detector_node", "particle_mesh", "camera")]
+[node name="Main" type="Node3D" unique_id=1214881300 node_paths=PackedStringArray("ring_path", "visuals_parent", "atlas_detector_node", "particle_mesh", "camera", "supports_parent", "supports_template")]
 script = ExtResource("1_ig7tw")
 ring_path = NodePath("LHCRingPath")
 visuals_parent = NodePath("Ringvisuals")
@@ -207,6 +210,8 @@ segment_scene = ExtResource("2_h2yge")
 atlas_detector_node = NodePath("ATLASDETECTOR")
 particle_mesh = NodePath("Particespawn ig")
 camera = NodePath("Camera3D")
+supports_parent = NodePath("Ringvisuals/supports")
+supports_template = NodePath("Ringvisuals/supports")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1885929428]
 environment = SubResource("Environment_jpyye")
@@ -1384,12 +1389,19 @@ mesh = SubResource("TorusMesh_h2yge")
 [node name="Beampathright" type="MeshInstance3D" parent="Ringvisuals/Cryostat" unique_id=851908791]
 mesh = SubResource("TorusMesh_jpyye")
 
-[node name="support leg right" type="MeshInstance3D" parent="Ringvisuals" unique_id=681849906]
+[node name="supports" type="Node3D" parent="Ringvisuals" unique_id=14091882]
+
+[node name="support leg right" type="MeshInstance3D" parent="Ringvisuals/supports" unique_id=681849906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 424.6)
 mesh = SubResource("BoxMesh_orua6")
 
-[node name="support leg right2" type="MeshInstance3D" parent="Ringvisuals" unique_id=239879673]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 16.483784)
+[node name="support leg right2" type="MeshInstance3D" parent="Ringvisuals/supports" unique_id=239879673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 424.3)
 mesh = SubResource("BoxMesh_orua6")
+
+[node name="FLOOR" type="MeshInstance3D" parent="Ringvisuals/supports" unique_id=1481364420]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 424.76035)
+mesh = SubResource("BoxMesh_o88mx")
 
 [node name="Particespawn ig" type="MeshInstance3D" parent="." unique_id=1653158694]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.2, 0.2)

@@ -13,6 +13,11 @@ const COLLISION_FRAC := 0.5
 @export var sim_time_scale := 0.05
 @export var cam_move_speed := 80.0
 @export var slow_mo_scale := 0.99
+@export var supports_parent: Node3D
+@export var supports_template: Node3D
+@export var support_count := 48
+@export var ring_radius := 424.5
+
 var distance_m := 0.0
 var energy_gev := 450.0 #gigaelectronvolts if ur wondering
 var _collision_world_pos := Vector3.ZERO
@@ -34,6 +39,22 @@ func _ready() -> void:
 	_populate_segments()
 	_place_atlas_at_collision()
 	_setup_collision_nodes()
+	_spawn_supports_around_ring()
+func _spawn_supports_around_ring() -> void:
+	if not supports_template or not supports_parent:
+		return
+	supports_template.visible = false
+	for i in range(support_count):
+		var angle := TAU * float(i) / float(support_count)
+		var copy := supports_template.duplicate() as Node3D
+		supports_parent.add_child(copy)
+		copy.visible = true
+		copy.position = Vector3(
+			cos(angle) * ring_radius,
+			supports_template.position.y, 
+			sin(angle) * ring_radius
+		)
+		copy.rotation = Vector3(0, -angle, 0)
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_C and camera:
