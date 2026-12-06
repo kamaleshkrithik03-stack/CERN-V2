@@ -15,7 +15,7 @@ const COLLISION_FRAC := 0.5
 @export var slow_mo_scale := 0.99
 @export var supports_parent: Node3D
 @export var supports_template: Node3D
-@export var support_count := 48
+@export var support_count := 16
 @export var ring_radius := 424.5
 
 var distance_m := 0.0
@@ -36,7 +36,7 @@ func _ready() -> void:
 	if camera:
 		camera.current = true
 	_clear_visuals()
-	_populate_segments()
+	#_populate_segments()
 	_place_atlas_at_collision()
 	_setup_collision_nodes()
 	_spawn_supports_around_ring()
