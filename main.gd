@@ -16,7 +16,7 @@ const COLLISION_FRAC := 0.5
 @export var supports_parent: Node3D
 @export var supports_template: Node3D
 @export var support_count := 16
-@export var ring_radius := 424.5
+@export var ring_radius := 424.5 #export list getting too long so imma do it in line 34 ig for dragging mouse
 
 var distance_m := 0.0
 var energy_gev := 450.0 #gigaelectronvolts if ur wondering
@@ -27,6 +27,12 @@ var _debris_parent : Node3D = null #i keep typing false as False as yk python
 var _beams_fired := false
 var _collided := false
 var _proton_progress := 0.0
+var _mouse_dragging := false
+var _yaw := 0 #ok some deja vu from rockets
+var _pitch := 0
+
+@export var mouse_sensitivity := 0.005
+@export var orbit_distance := 40
 
 func _ready() -> void:
 	if not atlas_detector_node:
@@ -56,6 +62,17 @@ func _spawn_supports_around_ring() -> void:
 		)
 		copy.rotation = Vector3(0, -angle, 0)
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_RIGHT:
+			_mouse_dragging = event.pressed
+		elif event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
+			orbit_distance = max(5, orbit_distance - 3)
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed:
+			orbit_distance += 3
+	elif event is InputEventMouseMotion and _mouse_dragging:
+		_yaw -= event.relative.x * mouse_sensitivity
+		_pitch -= event.relative.y * mouse_sensitivity
+		_pitch = clamp(_pitch, -1.2, 1.2)
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_C and camera:
 			print("camera pos:", camera.global_position)
@@ -67,7 +84,19 @@ func _unhandled_input(event: InputEvent) -> void:
 			fire_proton_collision()
 		elif event.keycode == KEY_R:
 			reset_collision_sim()
-
+func _update_orbit_camera() -> void:
+	if not camera:
+		return
+	var target := _collision_world_pos
+	if target == Vector3.ZERO and atlas_detector_node:
+		target = atlas_detector_node.global_position
+	var offset := Vector3(
+		sin(_yaw) * cos(_pitch),
+		sin(_pitch),
+		cos(_yaw) * cos(_pitch)
+	) * orbit_distance
+	camera.global_position = target + offset
+	camera.look_at(target, Vector3.UP)
 func _physics_process(delta: float) -> void:
 	var active_scale := slow_mo_scale if _collided else sim_time_scale
 	energy_gev = minf(energy_gev + 150.0 * active_scale * delta, 6800.0)
@@ -83,6 +112,7 @@ func _physics_process(delta: float) -> void:
 
 	_update_beams_and_debris(delta)
 	_move_camera_runtime(delta)
+	_update_orbit_camera()
 func fire_proton_collision() -> void:
 	if _beams_fired or _collided:
 		return
