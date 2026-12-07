@@ -6,4 +6,9 @@ now with a more detailed ATLAS(much better) with barrel-toorids being wayyyy mor
 Go to the releases page and download the zip. Unzip it and then open the index.exe to run!!!!!!!!
 
 ## How to play(controls)]
+[F] to focus on ATLAS \
+[W, A, S, D] or [ARROW KEYS] For moving camera \
+[G] to focus on center of the ring \
+use scroll in ur mouse to zoom in /out \
+[p] to fire the protons at each other though note u wilol only see some particles given out as now its rare to see more like irl!!!!!!!!!!!
 
