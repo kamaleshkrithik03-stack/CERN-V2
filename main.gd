@@ -31,6 +31,8 @@ var _mouse_dragging := false
 var _yaw := 0 #ok some deja vu from rockets
 var _pitch := 0
 var _orbit_enabled := false
+var _collision_attempts := 0 #variable lisyt getting tooo long now
+var _total_hard_collisions := 0
 @export var mouse_sensitivity := 0.005
 @export var orbit_distance := 40
 @export var protons_per_bunch := 1.15e11 #yep that many protons in one go!
@@ -139,6 +141,16 @@ func _physics_process(delta: float) -> void:
 		_update_orbit_camera()
 	else:
 		_move_camera_runtime(delta)
+	_try_random_hard_scatter(delta)
+func _try_random_hard_scatter(delta: float) -> void:
+	if _collided:
+		return
+	_collision_attempts += 1
+	if randf() < 0.0008 * delta * 60:
+		if not _beams_fired:
+			_beams_fired = true
+			_proton_progress = 1
+		_trigger_hard_collision("rare random scatter of the many protons")
 func fire_proton_collision() -> void:
 	if _beams_fired or _collided:
 		return
@@ -216,61 +228,85 @@ func _update_beams_and_debris(delta: float) -> void:
 			var xb := ring_path.curve.sample_baked_with_rotation(frac_b * baked_len, true, true)
 			_proton_b.global_position = ring_path.to_global(xb.origin)
 		if _proton_progress >= 1:
-			_collided = true
-			if _proton_a:
-				_proton_a.visible = false
-			if _proton_b:
-				_proton_b.visible = false
-			_spawn_quarks_and_gluons()
-			print("collision! slow mo is active so u can say the other quantum particles")
+			_trigger_hard_collision("headon collisions demo ig (p is the key folks)")
 	if _debris_parent:
 		for child in _debris_parent.get_children():
 			var vel: Vector3 = child.get_meta("vel", Vector3.ZERO)
 			child.global_position += vel * delta
-func _spawn_quarks_and_gluons() -> void:
+func _trigger_hard_collision(reason: String) -> void:
+	if _collided:
+		return
+	_collided = true
+	_total_hard_collisions += 1
+	if _proton_a:
+		_proton_a.visible = false
+	if _proton_b:
+		_proton_b.visible = false
+	_spawn_collision_products()
+	print("hard collision (%s), attempts=%s, total hard=%s" % [reason, _collision_attempts, _total_hard_collisions])
+func _spawn_collision_products() -> void:
 	if not _debris_parent:
 		return
 	for child in _debris_parent.get_children():
 		child.queue_free()
-	var colors := [
-		Color(1, 0.25, 0.25),
-		Color(0.25, 1, 0.45),
-		Color(0.3, 0.65, 1),
-		Color(1, 0.85, 0.2),  
+	var species := [
+		{"name": "quark", "color": Color(1, 0.25, 0.25), "speed": Vector2(2, 5)},
+		{"name": "gluon", "color": Color(1, 0.85, 0.20), "speed": Vector2(1.5, 4)},
+		{"name": "pion", "color": Color(0.3, 0.9, 0.4), "speed": Vector2(1.2, 3.5)},
+		{"name": "photon", "color": Color(1, 1, 0.6), "speed": Vector2(3, 6)},#my fav particle in the multivers
+		{"name": "muon", "color": Color(0.4, 0.7, 1), "speed": Vector2(4, 8)}, # how can i forget muons- well then the detector will be useless(like me)
 	]
-	var count := 28
+	var count := randi_range(24, 40)
 	for i in range(count):
-		var is_gluon := (i % 4 == 3)
+		var roll := randf()
+		var pick: Dictionary
+		if roll < 0.08:
+			pick = species[4] #muon
+		elif roll < 0.2:
+			pick = species[3]# photon
+		elif roll < 0.45:
+			pick = species[2]# pion
+		elif roll < 0.7:
+			pick = species[1] #gluon
+		else:
+			pick = species[0] #quark
 		var m := MeshInstance3D.new()
-		if is_gluon:
+		if pick["name"] == "gluon":
 			var cyl := CylinderMesh.new()
-			cyl.top_radius = 0.07
-			cyl.bottom_radius = 0.07
-			cyl.height = 0.65
+			cyl.top_radius = 0.06
+			cyl.bottom_radius = 0.06
+			cyl.height = 0.7 #tooo lazy to do this shi in editor
 			m.mesh = cyl
+		elif pick["name"] == "muon":
+			var cyl2 := CylinderMesh.new()
+			cyl2.top_radius = 0.05
+			cyl2.bottom_radius = 0.05
+			cyl2.height = 1.1
+			m.mesh = cyl2
 		else:
 			var sph := SphereMesh.new()
-			sph.radius = 0.16
-			sph.height = 0.32
+			sph.radius = 0.1 if pick["name"] == "photon" else 0.14
+			sph.height = sph.radius * 2
 			m.mesh = sph
 		var mat := StandardMaterial3D.new()
-		var col : Color = colors[i % colors.size()]
-		mat.albedo_color = col
+		var col: Color = pick["color"]
+		mat.albedo_color = col #random note - i love godot now
 		mat.emission_enabled = true
 		mat.emission = col
-		mat.emission_energy_multiplier = 2.5
+		mat.emission_energy_multiplier = 3 if pick["name"] == "muon" else 2.2
 		m.material_override = mat
-		
 		_debris_parent.add_child(m)
 		m.global_position = _collision_world_pos
-		var theta := float(i) * 2.399632 #accurate values onlyy!
-		var phi := acos(1 - 2 * (float(i) + 0.5) / float(count))
-		var dir := Vector3(
-			sin(phi ) * cos(theta),
-			cos(phi),
-			sin(phi) * sin(theta)
-		).normalized()
-		m.set_meta("vel", dir * randf_range(1.2, 3.8))
+		var theta := float(i) * 2.399963
+		var phi := acos(1 - 2 * ((float(i) + 0.5) / float(count)))
+		var dir := Vector3(sin(phi) * cos(theta), cos(phi), sin(phi) * sin(theta)).normalized()
+		var spd := randf_range(pick["speed"].x, pick["speed"].y)
+		if pick["name"] == "muon":
+			spd *= 1.4
+		m.set_meta("vel", dir * spd)
+		m.set_meta("is_muon", pick["name"] == "muon")
+		m.set_meta("age", 0)
+		
 func _place_atlas_at_collision() -> void:
 	if not ring_path or not ring_path.curve:
 		return
