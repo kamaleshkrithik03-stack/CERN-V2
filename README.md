@@ -5,5 +5,5 @@ now with a more detailed ATLAS(much better) with barrel-toorids being wayyyy mor
 ## How to start sim
 Go to the releases page and download the zip. Unzip it and then open the index.exe to run!!!!!!!!
 
-##How to play(controls)]
+## How to play(controls)]
 
