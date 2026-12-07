@@ -30,10 +30,13 @@ var _proton_progress := 0.0
 var _mouse_dragging := false
 var _yaw := 0 #ok some deja vu from rockets
 var _pitch := 0
-
+var _orbit_enabled := false
 @export var mouse_sensitivity := 0.005
 @export var orbit_distance := 40
-
+@export var protons_per_bunch := 1.15e11 #yep that many protons in one go!
+@export var crossing_rate_hz := 40e6
+@export var hard_scatter_prob := 1e-9
+@export var force_collision_on_key := true
 func _ready() -> void:
 	if not atlas_detector_node:
 		atlas_detector_node = get_node_or_null("Atlasdetector") as Node3D
@@ -65,10 +68,31 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_RIGHT:
 			_mouse_dragging = event.pressed
+			if event.pressed:
+				_orbit_enabled = true
 		elif event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
 			orbit_distance = max(5, orbit_distance - 3)
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed:
 			orbit_distance += 3
+
+	elif event is InputEventMouseMotion and _mouse_dragging:
+		_yaw -= event.relative.x * mouse_sensitivity
+		_pitch -= event.relative.y * mouse_sensitivity
+		_pitch = clamp(_pitch, -1.2, 1.2)
+
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_C and camera:
+			print("camera pos:", camera.global_position)
+		elif event.keycode == KEY_F:
+			_orbit_enabled = false
+			focus_atlas()
+		elif event.keycode == KEY_G:
+			_orbit_enabled = false
+			focus_ring_center()
+		elif event.keycode == KEY_P:
+			fire_proton_collision()
+		elif event.keycode == KEY_R:
+			reset_collision_sim()
 	elif event is InputEventMouseMotion and _mouse_dragging:
 		_yaw -= event.relative.x * mouse_sensitivity
 		_pitch -= event.relative.y * mouse_sensitivity
@@ -111,8 +135,10 @@ func _physics_process(delta: float) -> void:
 		particle_mesh.global_position = ring_path.to_global(xform.origin)
 
 	_update_beams_and_debris(delta)
-	_move_camera_runtime(delta)
-	_update_orbit_camera()
+	if _orbit_enabled:
+		_update_orbit_camera()
+	else:
+		_move_camera_runtime(delta)
 func fire_proton_collision() -> void:
 	if _beams_fired or _collided:
 		return
